@@ -1,82 +1,150 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import "./Gallery.css";
 
-const IMAGES = {
-  college: [
-    {
-      id: 1,
-      caption: "Head of Social Media Team — Leading the media, coverage, and creative team at D. Y. Patil Polytechnic, Pune 📸",
-      photos: ["/gallery/social_media_team.jpg"],
-    },
-    {
-      id: 2,
-      caption: "Final Year AI & ML Project Report Submission at D. Y. Patil Polytechnic Campus, Ambi, Pune 🎓",
-      photos: ["/gallery/college_project.jpg"],
-    },
-  ],
-  travel: [
-    {
-      id: 3,
-      caption: "Spiritual journey and serene architecture at Prem Mandir, Vrindavan 🛕✨",
-      photos: ["/gallery/vrindavan.jpg"],
-    },
-    {
-      id: 4,
-      caption: "Monsoon trek across Maharashtra's historic forts and misty peaks ⛰️🌫️",
-      photos: ["/gallery/fort_trek.jpg", "/gallery/misty_hills.jpg"],
-    },
-    {
-      id: 5,
-      caption: "Coastal expedition and sea fort exploration 🌊🏰",
-      photos: ["/gallery/beach_fort.jpg"],
-    },
-  ],
-  events: [
-    {
-      id: 6,
-      caption: "Technical events, state-level project competitions & hackathon presentations 🏆💡",
-      photos: ["/certs/technotsav.jpg", "/certs/pimpri-chinchwad.jpeg"],
-    },
-  ],
-};
+const POSTS = [
+  {
+    id: 101,
+    category: "events",
+    badge: "24-Hour Hackathon • Finalist",
+    title: "PRAGYAN 2K26 — Phase 2 (24-Hour Innovation Sprint)",
+    date: "24–25 October 2026 • Sanjivani University",
+    featured: true,
+    caption:
+      "Representing Team Coders (25EAED) as Grand Finalists during the intense 24-hour National-Level Hackathon themed \"Innovation & Entrepreneurship for the SDGs 2030\" at Sanjivani University, Kopargaon.",
+    photos: [
+      {
+        src: "/gallery/pragyan-hackathon-team.jpg",
+        label: "Team Coders (25EAED) building during the 24-hour sprint",
+      },
+      {
+        src: "/gallery/pragyan-hackathon-stage.jpg",
+        label: "PRAGYAN 2K26 National-Level Hackathon Auditorium Stage",
+      },
+    ],
+  },
+  {
+    id: 1,
+    category: "college",
+    badge: "Leadership",
+    title: "Head of Social Media Team",
+    date: "D. Y. Patil Polytechnic, Pune",
+    caption:
+      "Leading creative media strategy, campus event coverage, and digital outreach at D. Y. Patil Polytechnic, Pune.",
+    photos: [
+      {
+        src: "/gallery/social_media_team.jpg",
+        label: "Social Media Team at D. Y. Patil Polytechnic",
+      },
+    ],
+  },
+  {
+    id: 2,
+    category: "college",
+    badge: "Academics",
+    title: "Final Year AI & ML Project Submission",
+    date: "D. Y. Patil Campus, Ambi",
+    caption:
+      "Final Year Artificial Intelligence & Machine Learning project report submission at D. Y. Patil Polytechnic Campus, Ambi, Pune.",
+    photos: [
+      {
+        src: "/gallery/college_project.jpg",
+        label: "Final Year AI & ML Project Report Submission",
+      },
+    ],
+  },
+  {
+    id: 6,
+    category: "events",
+    badge: "Competitions",
+    title: "Technical Competitions & Presentations",
+    date: "2025 – 2026",
+    caption:
+      "State-level project competition participation at TECHNOTSAV-2K26 and 4th Rank award at Pimpri Chinchwad Polytechnic.",
+    photos: [
+      {
+        src: "/certs/technotsav.jpg",
+        label: "TECHNOTSAV-2K26 State-Level Project Competition",
+      },
+      {
+        src: "/certs/pimpri-chinchwad.jpeg",
+        label: "4th Rank – Innovative Idea Presentation",
+      },
+    ],
+  },
+  {
+    id: 3,
+    category: "travel",
+    badge: "Travel",
+    title: "Prem Mandir, Vrindavan",
+    date: "Spiritual Journey",
+    caption:
+      "Spiritual journey and serene architecture at Prem Mandir, Vrindavan.",
+    photos: [
+      {
+        src: "/gallery/vrindavan.jpg",
+        label: "Prem Mandir, Vrindavan",
+      },
+    ],
+  },
+  {
+    id: 4,
+    category: "travel",
+    badge: "Trekking",
+    title: "Sahyadri Monsoon Fort Treks",
+    date: "Maharashtra",
+    caption:
+      "Monsoon trek across Maharashtra's historic forts and misty peaks.",
+    photos: [
+      {
+        src: "/gallery/fort_trek.jpg",
+        label: "Historic Fort Trek",
+      },
+      {
+        src: "/gallery/misty_hills.jpg",
+        label: "Misty Peaks",
+      },
+    ],
+  },
+  {
+    id: 5,
+    category: "travel",
+    badge: "Expedition",
+    title: "Coastal Sea Fort Exploration",
+    date: "Konkan Coast",
+    caption: "Coastal expedition and sea fort exploration.",
+    photos: [
+      {
+        src: "/gallery/beach_fort.jpg",
+        label: "Coastal Sea Fort",
+      },
+    ],
+  },
+];
 
-// ✨ Animation Variants
+const TABS = [
+  { key: "all", label: "All Highlights" },
+  { key: "events", label: "Hackathons & Events" },
+  { key: "college", label: "College & Leadership" },
+  { key: "travel", label: "Travel & Expeditions" },
+];
+
 const pageVariants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      when: "beforeChildren",
-      staggerChildren: 0.2,
-      duration: 0.8,
-      ease: "easeOut",
-    },
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
   },
-};
-
-const childVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-
-// ✨ Tab Switching Animations
-const tabContentVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.98 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.5, ease: "easeOut" },
-  },
-  exit: { opacity: 0, y: -30, scale: 0.98, transition: { duration: 0.4 } },
 };
 
 export default function Gallery() {
-  const [tab, setTab] = useState("college");
+  const [tab, setTab] = useState("all");
   const [zoom, setZoom] = useState({ img: null, post: null, index: 0 });
+
+  const filteredPosts =
+    tab === "all" ? POSTS : POSTS.filter((p) => p.category === tab);
 
   const openZoom = (post, index) =>
     setZoom({ img: post.photos[index], post, index });
@@ -96,128 +164,156 @@ export default function Gallery() {
     setZoom({ ...zoom, img: zoom.post.photos[prevIndex], index: prevIndex });
   };
 
+  useEffect(() => {
+    if (!zoom.img) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") closeZoom();
+      if (e.key === "ArrowRight") nextImage();
+      if (e.key === "ArrowLeft") prevImage();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
   return (
     <motion.section
       className="gallery-container"
       variants={pageVariants}
       initial="hidden"
       animate="visible"
-      exit="hidden"
     >
-      {/* 🌟 Title */}
-      <motion.h2 className="gallery-title" variants={childVariants}>
-        Gallery
-      </motion.h2>
+      <div className="gallery-header">
+        <h2 className="gallery-title">Gallery & Moments</h2>
+        <p className="gallery-subtitle">
+          Highlights from 24-hour national hackathons, college leadership,
+          technical competitions, and travel expeditions.
+        </p>
+      </div>
 
-      {/* 🧭 Tabs */}
-      <motion.div className="tab-buttons" variants={childVariants}>
-        {["college", "travel", "events"].map((type) => (
+      {/* Category Tabs */}
+      <div className="tab-buttons">
+        {TABS.map((t) => (
           <motion.button
-            key={type}
-            className={`tab ${tab === type ? "active" : ""}`}
-            onClick={() => setTab(type)}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            key={t.key}
+            className={`tab ${tab === t.key ? "active" : ""}`}
+            onClick={() => setTab(t.key)}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
           >
-            {type === "college"
-              ? "College & Leadership"
-              : type === "travel"
-              ? "Travel & Expeditions"
-              : "Events & Competitions"}
+            {t.label}
           </motion.button>
         ))}
-      </motion.div>
+      </div>
 
-      {/* 🖼️ Posts with Animation on Tab Switch */}
+      {/* Gallery Grid */}
       <AnimatePresence mode="wait">
         <motion.div
-          key={tab} // Important for AnimatePresence to detect tab change
+          key={tab}
           className="post-feed"
-          variants={tabContentVariants}
-          initial="hidden"
-          animate="visible"
-          exit="exit"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -16 }}
+          transition={{ duration: 0.35 }}
         >
-          {IMAGES[tab].map((post) => (
+          {filteredPosts.map((post) => (
             <motion.div
               key={post.id}
-              className="post-card"
-              variants={childVariants}
+              className={`post-card ${post.featured ? "featured" : ""}`}
               whileHover={{ y: -4 }}
             >
-              <p className="caption">{post.caption}</p>
-              {post.photos && post.photos.length > 0 ? (
-                <div
-                  className={`photo-grid ${
-                    post.photos.length > 1 ? "multi" : "single"
-                  }`}
-                >
-                  {post.photos.map((src, i) => (
-                    <motion.div
-                      key={i}
-                      className="photo-item"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ type: "spring", stiffness: 250 }}
-                      onClick={() => openZoom(post, i)}
-                    >
-                      <img src={src} alt="gallery" />
-                    </motion.div>
-                  ))}
+              <div>
+                <div className="post-meta-row">
+                  <span className="post-badge">{post.badge}</span>
+                  <span className="post-date">{post.date}</span>
                 </div>
-              ) : (
-                <div
-                  style={{
-                    padding: "36px 20px",
-                    textAlign: "center",
-                    background: "rgba(255,255,255,0.02)",
-                    borderRadius: "12px",
-                    border: "1px dashed rgba(0,255,255,0.18)",
-                    color: "#888",
-                    fontSize: "14px",
-                    marginTop: "10px",
-                  }}
-                >
-                  📷 Photos to be updated — awaiting image uploads
-                </div>
-              )}
+                <h3 className="post-title">{post.title}</h3>
+                <p className="caption">{post.caption}</p>
+              </div>
+
+              <div
+                className={`photo-grid ${
+                  post.photos.length > 1 ? "multi" : "single"
+                }`}
+              >
+                {post.photos.map((photo, i) => (
+                  <motion.div
+                    key={photo.src}
+                    className="photo-item"
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ type: "spring", stiffness: 260 }}
+                    onClick={() => openZoom(post, i)}
+                  >
+                    <img src={photo.src} alt={photo.label} />
+                    <span className="photo-hover-label">{photo.label}</span>
+                  </motion.div>
+                ))}
+              </div>
             </motion.div>
           ))}
         </motion.div>
       </AnimatePresence>
 
-      {/* 🔍 Zoom Overlay */}
+      {/* Lightbox Zoom Overlay */}
       <AnimatePresence>
         {zoom.img && (
           <motion.div
             className="zoom-overlay"
-            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            animate={{ opacity: 1, backdropFilter: "blur(6px)" }}
-            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            transition={{ duration: 0.4 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeZoom}
           >
             <motion.img
-              key={zoom.img}
-              src={zoom.img}
-              alt="zoom"
+              key={zoom.img.src}
+              src={zoom.img.src}
+              alt={zoom.img.label}
               className="zoom-img"
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              exit={{ scale: 0.92, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={(e) => e.stopPropagation()}
             />
+
+            <div className="zoom-caption-bar" onClick={(e) => e.stopPropagation()}>
+              <span>{zoom.img.label}</span>
+              {zoom.post?.photos.length > 1 && (
+                <span className="zoom-counter">
+                  ({zoom.index + 1} / {zoom.post.photos.length})
+                </span>
+              )}
+            </div>
 
             {zoom.post?.photos.length > 1 && (
               <>
-                <button className="nav-btn left" onClick={prevImage}>
-                  <ChevronLeft size={32} />
+                <button
+                  className="nav-btn left"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    prevImage();
+                  }}
+                  aria-label="Previous photo"
+                >
+                  <ChevronLeft size={28} />
                 </button>
-                <button className="nav-btn right" onClick={nextImage}>
-                  <ChevronRight size={32} />
+                <button
+                  className="nav-btn right"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    nextImage();
+                  }}
+                  aria-label="Next photo"
+                >
+                  <ChevronRight size={28} />
                 </button>
               </>
             )}
-            <button className="close-btn" onClick={closeZoom}>
-              <X size={28} />
+            <button
+              className="close-btn"
+              onClick={closeZoom}
+              aria-label="Close zoom overlay"
+            >
+              <X size={24} />
             </button>
           </motion.div>
         )}
