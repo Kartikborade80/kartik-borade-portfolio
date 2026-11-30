@@ -102,7 +102,7 @@ Welcome to the official repository for **Kartik Borade's** personal portfolio we
   * **Gallery:** Categorized visual logs (College, Events, Treks & Architecture).
   * **Blog:** Insightful articles with an interactive agree/disagree voting system.
   * **Resume:** Dual resume viewer and one-click PDF download.
-  * **Contact:** Direct email notifications via FormSubmit and social connection links.
+  * **Contact:** Direct email notifications via Vercel Serverless API & Gmail SMTP (Nodemailer) plus social connection links.
 * **📈 Analytics:** Integrated with `@vercel/analytics`.
 
 ---

@@ -8,11 +8,6 @@ import whatsappLogo from "../../public/whatsapp.png";
 import instagramLogo from "../../public/insta.png";
 import facebookLogo from "../../public/facebook.png";
 
-const RECIPIENT_EMAIL = (
-  import.meta.env.VITE_CONTACT_EMAIL || "kartikborade8010@gmail.com"
-).trim();
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
-
 const STATUS_COLORS = {
   success: "#00ffc8",
   warning: "#facc15",
@@ -26,13 +21,17 @@ export default function Contact() {
     contact: "",
     subject: "",
     message: "",
-    _honey: "",
+    botcheck: false,
   });
   const [status, setStatus] = useState({ type: "", text: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, type, value, checked } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -65,71 +64,48 @@ export default function Contact() {
       return;
     }
 
-    const payload = {
-      name,
-      contact,
-      subject,
-      message,
-      submitted_at: new Date().toLocaleString("en-IN", {
-        timeZone: "Asia/Kolkata",
-        dateStyle: "medium",
-        timeStyle: "short",
-      }),
-      _subject: `New Portfolio Enquiry: ${subject}`,
-      _template: "table",
-      _captcha: "false",
-      _honey: form._honey,
-    };
-
-    if (isEmail) {
-      payload.email = contact;
-      payload._replyto = contact;
-    }
-
     setIsSubmitting(true);
     setStatus({ type: "info", text: "Sending your enquiry..." });
 
     try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          name,
+          contact,
+          subject,
+          message,
+          botcheck: form.botcheck,
+        }),
       });
 
       const data = await response.json().catch(() => ({}));
-      const isSuccess =
-        response.ok && (data.success === true || data.success === "true");
 
-      if (isSuccess) {
+      if (response.ok && data.success) {
         setStatus({
           type: "success",
-          text: "✅ Message sent successfully! Thank you for reaching out.",
+          text:
+            data.message ||
+            "✅ Message sent successfully! Thank you for reaching out.",
         });
         setForm({
           name: "",
           contact: "",
           subject: "",
           message: "",
-          _honey: "",
+          botcheck: false,
         });
       } else {
-        const msg = typeof data.message === "string" ? data.message : "";
-        if (msg.toLowerCase().includes("activat")) {
-          setStatus({
-            type: "warning",
-            text: `⚠️ One-time activation needed: please check ${RECIPIENT_EMAIL} and click the FormSubmit activation link.`,
-          });
-        } else {
-          setStatus({
-            type: "error",
-            text:
-              msg ||
-              "❌ Failed to send message. Please try again or email directly.",
-          });
-        }
+        setStatus({
+          type: "error",
+          text:
+            data.message ||
+            "❌ Failed to send message. Please try again later.",
+        });
       }
     } catch (error) {
       console.error("Contact form submission failed:", error);
@@ -257,9 +233,9 @@ export default function Contact() {
         }}
       >
         <input
-          type="text"
-          name="_honey"
-          value={form._honey}
+          type="checkbox"
+          name="botcheck"
+          checked={form.botcheck}
           onChange={handleChange}
           tabIndex={-1}
           autoComplete="off"
