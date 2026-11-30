@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import emailjs from "emailjs-com";
 
 import githubLogo from "../../public/github.png";
 import linkedinLogo from "../../public/linkedin.png";
@@ -9,59 +8,138 @@ import whatsappLogo from "../../public/whatsapp.png";
 import instagramLogo from "../../public/insta.png";
 import facebookLogo from "../../public/facebook.png";
 
+const RECIPIENT_EMAIL = (
+  import.meta.env.VITE_CONTACT_EMAIL || "kartikborade8010@gmail.com"
+).trim();
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+
+const STATUS_COLORS = {
+  success: "#00ffc8",
+  warning: "#facc15",
+  error: "#f87171",
+  info: "#0ff",
+};
+
 export default function Contact() {
   const [form, setForm] = useState({
     name: "",
     contact: "",
     subject: "",
     message: "",
+    _honey: "",
   });
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState({ type: "", text: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
-    // Basic validation
-    if (!form.name || !form.contact || !form.subject || !form.message) {
-      setStatus("⚠️ Please fill in all fields.");
+    const name = form.name.trim();
+    const contact = form.contact.trim();
+    const subject = form.subject.trim();
+    const message = form.message.trim();
+
+    if (!name || !contact || !subject || !message) {
+      setStatus({ type: "warning", text: "⚠️ Please fill in all fields." });
       return;
     }
 
-    const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-    const isEmail = emailPattern.test(form.contact);
-    if (!isEmail && isNaN(form.contact)) {
-      setStatus("⚠️ Please enter a valid email or phone number.");
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const isEmail = emailPattern.test(contact);
+    const digitsOnly = contact.replace(/\D/g, "");
+    const isPhone =
+      /^\+?[\d\s\-().]+$/.test(contact) &&
+      digitsOnly.length >= 7 &&
+      digitsOnly.length <= 15;
+
+    if (!isEmail && !isPhone) {
+      setStatus({
+        type: "warning",
+        text: "⚠️ Please enter a valid email address or phone number.",
+      });
       return;
     }
 
-    setStatus("Sending...");
+    const payload = {
+      name,
+      contact,
+      subject,
+      message,
+      submitted_at: new Date().toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        dateStyle: "medium",
+        timeStyle: "short",
+      }),
+      _subject: `New Portfolio Enquiry: ${subject}`,
+      _template: "table",
+      _captcha: "false",
+      _honey: form._honey,
+    };
 
-    emailjs
-      .send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          contact_info: form.contact,
-          subject: form.subject,
-          message: form.message,
+    if (isEmail) {
+      payload.email = contact;
+      payload._replyto = contact;
+    }
+
+    setIsSubmitting(true);
+    setStatus({ type: "info", text: "Sending your enquiry..." });
+
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
         },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      )
-      .then(
-        () => {
-          setStatus("✅ Message sent successfully!");
-          setForm({ name: "", contact: "", subject: "", message: "" });
-        },
-        (error) => {
-          console.error("FAILED...", error);
-          setStatus("❌ Failed to send. Try again later.");
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      const isSuccess =
+        response.ok && (data.success === true || data.success === "true");
+
+      if (isSuccess) {
+        setStatus({
+          type: "success",
+          text: "✅ Message sent successfully! Thank you for reaching out.",
+        });
+        setForm({
+          name: "",
+          contact: "",
+          subject: "",
+          message: "",
+          _honey: "",
+        });
+      } else {
+        const msg = typeof data.message === "string" ? data.message : "";
+        if (msg.toLowerCase().includes("activat")) {
+          setStatus({
+            type: "warning",
+            text: `⚠️ One-time activation needed: please check ${RECIPIENT_EMAIL} and click the FormSubmit activation link.`,
+          });
+        } else {
+          setStatus({
+            type: "error",
+            text:
+              msg ||
+              "❌ Failed to send message. Please try again or email directly.",
+          });
         }
-      );
+      }
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
+      setStatus({
+        type: "error",
+        text: "❌ Network error while sending. Please try again later.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const quickLinks = [
@@ -180,10 +258,21 @@ export default function Contact() {
       >
         <input
           type="text"
+          name="_honey"
+          value={form._honey}
+          onChange={handleChange}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          style={{ display: "none" }}
+        />
+        <input
+          type="text"
           name="name"
           placeholder="Your Name"
           value={form.name}
           onChange={handleChange}
+          disabled={isSubmitting}
           required
           aria-label="Your name"
           style={inputStyle}
@@ -194,6 +283,7 @@ export default function Contact() {
           placeholder="Your Email or Phone"
           value={form.contact}
           onChange={handleChange}
+          disabled={isSubmitting}
           required
           aria-label="Your contact info"
           style={inputStyle}
@@ -204,6 +294,7 @@ export default function Contact() {
           placeholder="Subject"
           value={form.subject}
           onChange={handleChange}
+          disabled={isSubmitting}
           required
           aria-label="Subject"
           style={inputStyle}
@@ -213,6 +304,7 @@ export default function Contact() {
           placeholder="Your Message..."
           value={form.message}
           onChange={handleChange}
+          disabled={isSubmitting}
           required
           rows="5"
           aria-label="Your message"
@@ -220,8 +312,9 @@ export default function Contact() {
         />
         <motion.button
           type="submit"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          disabled={isSubmitting}
+          whileHover={isSubmitting ? undefined : { scale: 1.05 }}
+          whileTap={isSubmitting ? undefined : { scale: 0.95 }}
           style={{
             padding: "12px",
             background: "linear-gradient(90deg, var(--accent), var(--accent-2))",
@@ -229,21 +322,29 @@ export default function Contact() {
             borderRadius: "8px",
             color: "#fff",
             fontWeight: "600",
-            cursor: "pointer",
+            cursor: isSubmitting ? "not-allowed" : "pointer",
+            opacity: isSubmitting ? 0.7 : 1,
           }}
         >
-          🚀 Send Message
+          {isSubmitting ? "⏳ Sending..." : "🚀 Send Message"}
         </motion.button>
 
         {/* Animated status */}
-        {status && (
+        {status.text && (
           <motion.p
+            role="status"
+            aria-live="polite"
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            style={{ marginTop: 10, color: "#0ff", fontWeight: 500 }}
+            style={{
+              marginTop: 10,
+              color: STATUS_COLORS[status.type] || "#0ff",
+              fontWeight: 500,
+              lineHeight: 1.5,
+            }}
           >
-            {status}
+            {status.text}
           </motion.p>
         )}
       </motion.form>
