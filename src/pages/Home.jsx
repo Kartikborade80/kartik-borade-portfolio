@@ -33,6 +33,8 @@ export default function Home() {
   return (
     <section
       style={{
+        position: 'relative',
+        overflow: 'hidden',
         minHeight: '100vh',
         width: '100%',
         display: 'flex',
@@ -41,10 +43,61 @@ export default function Home() {
         gap: '3rem',
         alignItems: 'center',
         padding: '3rem 2rem 1rem',
-        background: 'radial-gradient(circle at 30% 30%, rgba(0,255,200,0.08), transparent 80%)',
+        background: 'linear-gradient(145deg, rgba(36, 48, 70, 0.55), rgba(26, 36, 54, 0.65))',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
         color: '#fff',
       }}
     >
+      {/* --- Soft Diffused Blur Background Orbs --- */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          pointerEvents: 'none',
+          zIndex: 0,
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          style={{
+            position: 'absolute',
+            top: '-8%',
+            left: '-6%',
+            width: '460px',
+            height: '460px',
+            borderRadius: '50%',
+            background: 'rgba(125, 211, 252, 0.14)',
+            filter: 'blur(100px)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            bottom: '-10%',
+            right: '-5%',
+            width: '500px',
+            height: '500px',
+            borderRadius: '50%',
+            background: 'rgba(94, 234, 212, 0.10)',
+            filter: 'blur(110px)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            top: '35%',
+            right: '24%',
+            width: '360px',
+            height: '360px',
+            borderRadius: '50%',
+            background: 'rgba(147, 197, 253, 0.08)',
+            filter: 'blur(105px)',
+          }}
+        />
+      </div>
+
       <style>
         {`
           @keyframes typing {
@@ -68,6 +121,8 @@ export default function Home() {
       {/* --- Top Section: Photo + Info --- */}
       <div
         style={{
+          position: 'relative',
+          zIndex: 1,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-evenly',
@@ -272,6 +327,8 @@ export default function Home() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.2 }}
         style={{
+          position: 'relative',
+          zIndex: 1,
           textAlign: 'center',
           marginTop: '1.2rem',
         }}

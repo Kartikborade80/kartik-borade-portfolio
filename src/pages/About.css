@@ -4,10 +4,10 @@
   width: 100%;
   padding: 3rem 1.25rem 5rem;
   background:
-    radial-gradient(900px 520px at 12% 8%, rgba(0, 180, 255, 0.11), transparent 60%),
-    radial-gradient(800px 500px at 88% 22%, rgba(0, 255, 200, 0.08), transparent 60%),
-    radial-gradient(700px 450px at 50% 95%, rgba(0, 119, 255, 0.08), transparent 65%),
-    #050509;
+    radial-gradient(900px 520px at 12% 8%, rgba(0, 180, 255, 0.13), transparent 60%),
+    radial-gradient(800px 500px at 88% 22%, rgba(0, 255, 200, 0.1), transparent 60%),
+    radial-gradient(700px 450px at 50% 95%, rgba(0, 119, 255, 0.1), transparent 65%),
+    var(--bg, #1e283a);
   color: #e6eef8;
   overflow-x: hidden;
 }

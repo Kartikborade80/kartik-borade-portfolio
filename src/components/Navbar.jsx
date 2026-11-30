@@ -24,7 +24,7 @@ export default function Navbar() {
         alignItems: "center",
         padding: "0.8rem 2rem",
         borderBottom: "1px solid rgba(255,255,255,0.1)",
-        background: "rgba(0,0,0,0.6)",
+        background: "rgba(22, 30, 46, 0.78)",
         backdropFilter: "blur(10px)",
       }}
     >

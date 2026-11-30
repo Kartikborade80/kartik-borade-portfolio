@@ -1,5 +1,5 @@
 :root{
-  --bg:#050509;
+  --bg:#1e283a;
   --card:#0f1114;
   --muted:#9aa0a6;
   --accent:#7c3aed;
@@ -11,8 +11,8 @@
 html,body,#root{height:100%}
 body{
   margin:0;
-  background: radial-gradient(800px 500px at 10% 10%, rgba(124,58,237,0.08), transparent 10%),
-              radial-gradient(700px 400px at 90% 90%, rgba(255,92,161,0.04), transparent 10%),
+  background: radial-gradient(900px 550px at 12% 10%, rgba(56,189,248,0.12), transparent 60%),
+              radial-gradient(800px 500px at 88% 90%, rgba(0,255,200,0.08), transparent 60%),
               var(--bg);
   color:#e6eef8;
   -webkit-font-smoothing:antialiased;
@@ -250,7 +250,7 @@ form h3 {
 
 /* 🌙 Blog Section - Dark Blue Theme (No Vote Highlight) */
 .blog-section {
-  background: radial-gradient(circle at top left, #0b0e14, #000);
+  background: radial-gradient(circle at top left, #243046, var(--bg));
   color: #e4e7ec;
   padding: 80px 10%;
   min-height: 100vh;
