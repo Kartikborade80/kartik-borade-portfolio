@@ -55,7 +55,6 @@ Welcome to the official repository for **Kartik Borade's** personal portfolio we
   *D. Y. Patil Polytechnic, Pune* — Led digital content creation, campus event coverage, and creative outreach.
 * **Cybersecurity Training & Simulations:**  
   * Mastercard Cybersecurity Job Simulation  
-  * CodingSeekho Cybersecurity Certification  
   * Elevate Lab Cyber Security Internship
 
 ---

@@ -1,145 +1,287 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Github, ExternalLink } from 'lucide-react'
+import { Github, ExternalLink, CheckCircle2, FolderKanban } from 'lucide-react'
+import './Projects.css'
 
 const PROJECTS = [
   {
+    title: 'MyVault – Cloud-Based Document Storage Platform',
+    category: 'Full-Stack Web Development | Cloud Storage',
+    desc: 'MyVault is a cloud-based document storage platform that allows users to securely upload, store, manage, and access their personal documents from anywhere.',
+    features: [
+      'Email/Password and Google Authentication',
+      'Secure, user-specific document storage',
+      'Upload and manage PDFs, images, and other documents',
+      'Individual storage allocation of up to 1 GB per user',
+      'Modern and responsive dashboard',
+      'Easy document management and access',
+    ],
+    tech: ['Supabase', 'Supabase Authentication', 'Supabase Storage', 'Vercel'],
+    ss: '/myvault.png',
+    code: 'https://github.com/Kartikborade80/MyVault-clouds',
+    live: 'https://myvault-cloud.vercel.app/',
+    liveLabel: 'Live Demo',
+    codeLabel: 'GitHub',
+  },
+  {
     title: 'AutoDefenceX – Autonomous Cyber Security Monitoring Tool using Swarm Intelligence',
+    category: 'AI & Cybersecurity | Published Research',
     desc: 'Autonomous cyber security monitoring tool utilizing swarm intelligence, machine learning, and proactive threat detection. Research published in the International Research Journal of Engineering and Technology (IRJET), Volume 13 | Issue 03 | March 2026 | Paper ID: 22.',
+    features: [
+      'Autonomous swarm-intelligence threat detection',
+      'Machine learning anomaly analysis & monitoring',
+      'Published in IRJET Vol 13, Issue 03 (March 2026)',
+      'Registered Indian Software Copyright (SW-2026024301)',
+    ],
     tech: ['AI', 'Machine Learning', 'Cybersecurity', 'Threat Detection', 'Security Monitoring', 'Swarm Intelligence', 'Python'],
     ss: '/autodefence.png',
     code: 'https://github.com/Kartikborade80/AutoDefenceX_Tools',
-    publication: 'IRJET Vol 13, Issue 03 (March 2026)',
-    live: 'https://www.irjet.net'
+    live: 'https://www.irjet.net',
+    liveLabel: 'Publication',
+    codeLabel: 'GitHub',
   },
   {
     title: 'Campus Resource Booking System',
+    category: 'Database Management | Web Application',
     desc: 'Institutional resource and facility scheduling platform built to streamline room reservations, equipment allocation, and academic asset management.',
+    features: [
+      'Classroom, lab, and campus facility scheduling',
+      'Real-time availability & conflict-free booking flow',
+      'Role-based access for students, faculty, and admins',
+      'Structured relational database tracking & reports',
+    ],
     tech: ['Python', 'SQL', 'Database Management', 'Web Application'],
     ss: '/campus-booking.png',
     code: 'https://github.com/Kartikborade80/campus-resource-booking',
-    live: 'https://github.com/Kartikborade80/campus-resource-booking'
-  }
+    live: 'https://github.com/Kartikborade80/campus-resource-booking',
+    liveLabel: 'Live',
+    codeLabel: 'GitHub',
+  },
 ]
 
 export default function Projects() {
   return (
     <motion.section
       className="container"
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
+      transition={{ duration: 0.55 }}
       id="projects"
     >
-      <div className="card" style={{ background: 'rgba(255,255,255,0.03)', borderRadius: 16, padding: 30 }}>
-        <motion.h2
-          className="text-4xl font-semibold text-cyan-400 mb-2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.1 }}
+      <div
+        className="card"
+        style={{
+          background: 'linear-gradient(160deg, rgba(17, 24, 39, 0.72), rgba(7, 10, 19, 0.9))',
+          border: '1px solid rgba(56, 189, 248, 0.16)',
+          borderRadius: 18,
+          padding: '28px 26px',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
+            flexWrap: 'wrap',
+            gap: 12,
+            marginBottom: 24,
+          }}
         >
-          🚀 Projects
-        </motion.h2>
-        <p className="text-gray-400 mb-10">
-          A collection of my major works — blending research, AI innovation, and modern UI design.
-        </p>
-
-        <div className="projects-grid" style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
-          {PROJECTS.map((p, idx) => (
-            <motion.div
-              key={idx}
-              className="project-card"
-              initial={{ opacity: 0, y: 20, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.4, delay: idx * 0.15 }}
-              whileHover={{ scale: 1.03 }}
-              viewport={{ once: true }}
+          <div>
+            <motion.h2
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.1 }}
               style={{
-                background: 'linear-gradient(145deg, rgba(20,20,20,0.9), rgba(10,10,10,0.9))',
-                border: '1px solid rgba(0,255,255,0.1)',
-                borderRadius: 16,
-                padding: 16,
-                overflow: 'hidden',
-                boxShadow: '0 0 20px rgba(0,255,255,0.08)'
+                fontSize: '2rem',
+                fontWeight: 800,
+                margin: '0 0 6px 0',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                background: 'linear-gradient(90deg, #ffffff 0%, #7dd3fc 55%, #00ffc8 100%)',
+                WebkitBackgroundClip: 'text',
+                backgroundClip: 'text',
+                color: 'transparent',
               }}
             >
-              <motion.div className="ss" whileHover={{ scale: 1.05 }} style={{ borderRadius: 12, overflow: 'hidden' }}>
-                <img
-                  src={p.ss}
-                  alt={p.title}
-                  style={{
-                    width: '100%',
-                    height: '200px',
-                    objectFit: 'cover',
-                    borderRadius: 12
-                  }}
-                />
+              <FolderKanban size={26} color="#38bdf8" />
+              <span>Projects</span>
+            </motion.h2>
+            <p style={{ color: '#94a3b8', margin: 0, fontSize: 15 }}>
+              A collection of my featured works — blending cloud platforms, AI research, and modern full-stack engineering.
+            </p>
+          </div>
+          <span
+            style={{
+              fontSize: 13,
+              color: '#5eead4',
+              background: 'rgba(0, 255, 200, 0.08)',
+              border: '1px solid rgba(0, 255, 200, 0.25)',
+              padding: '4px 12px',
+              borderRadius: 999,
+              fontWeight: 600,
+            }}
+          >
+            {PROJECTS.length} Projects
+          </span>
+        </div>
+
+        <div className="projects-stack">
+          {PROJECTS.map((p, idx) => (
+            <motion.div
+              key={p.title}
+              className="project-row-card"
+              initial={{ opacity: 0, y: 20, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.4, delay: idx * 0.1 }}
+              whileHover={{ y: -3, boxShadow: '0 18px 36px rgba(0, 140, 255, 0.18)' }}
+              viewport={{ once: true }}
+            >
+              <motion.div
+                className="project-row-media"
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.25 }}
+              >
+                <img src={p.ss} alt={p.title} />
               </motion.div>
 
-              <div style={{ marginTop: 12 }}>
-                <h3 style={{ fontSize: 18, color: '#0ea5e9', marginBottom: 6 }}>{p.title}</h3>
-                <p style={{ fontSize: 14, color: '#bbb', marginBottom: 8, lineHeight: 1.6 }}>{p.desc}</p>
+              <div className="project-row-body">
+                <div>
+                  <span
+                    style={{
+                      display: 'inline-block',
+                      fontSize: 11,
+                      fontWeight: 700,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                      color: '#5eead4',
+                      background: 'rgba(0, 255, 200, 0.09)',
+                      border: '1px solid rgba(0, 255, 200, 0.24)',
+                      padding: '3px 9px',
+                      borderRadius: 999,
+                      marginBottom: 8,
+                    }}
+                  >
+                    {p.category}
+                  </span>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
-                  {p.tech.map((t) => (
-                    <span
-                      key={t}
-                      style={{
-                        background: 'rgba(0,255,255,0.05)',
-                        border: '1px solid rgba(0,255,255,0.1)',
-                        padding: '3px 8px',
-                        borderRadius: 6,
-                        fontSize: 12,
-                        color: '#aaf'
-                      }}
-                    >
-                      {t}
-                    </span>
-                  ))}
+                  <h3
+                    style={{
+                      fontSize: 19,
+                      fontWeight: 700,
+                      color: '#f8fafc',
+                      margin: '0 0 8px 0',
+                      lineHeight: 1.35,
+                    }}
+                  >
+                    {p.title}
+                  </h3>
+
+                  <p
+                    style={{
+                      fontSize: 14,
+                      color: '#cbd5e1',
+                      margin: '0 0 12px 0',
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    {p.desc}
+                  </p>
+
+                  {p.features && p.features.length > 0 && (
+                    <ul className="project-row-features">
+                      {p.features.map((feat) => (
+                        <li
+                          key={feat}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'flex-start',
+                            gap: 7,
+                            fontSize: 12.5,
+                            color: '#94a3b8',
+                            lineHeight: 1.45,
+                          }}
+                        >
+                          <CheckCircle2
+                            size={14}
+                            color="#38bdf8"
+                            style={{ marginTop: 2, flexShrink: 0 }}
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-                  <motion.a
-                    href={p.code}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn"
-                    whileHover={{ scale: 1.08 }}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 5,
-                      background: 'rgba(255,255,255,0.05)',
-                      color: '#0ea5e9',
-                      padding: '6px 12px',
-                      borderRadius: 8,
-                      fontSize: 13,
-                      border: '1px solid rgba(0,255,255,0.1)',
-                      textDecoration: 'none'
-                    }}
-                  >
-                    <Github size={14} /> Code
-                  </motion.a>
-                  <motion.a
-                    href={p.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn"
-                    whileHover={{ scale: 1.08 }}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 5,
-                      background: 'linear-gradient(90deg, #06b6d4, #0891b2)',
-                      color: '#fff',
-                      padding: '6px 12px',
-                      borderRadius: 8,
-                      fontSize: 13,
-                      textDecoration: 'none'
-                    }}
-                  >
-                    <ExternalLink size={14} /> Live
-                  </motion.a>
+                <div className="project-row-footer">
+                  <div className="project-row-tech">
+                    {p.tech.map((t) => (
+                      <span
+                        key={t}
+                        style={{
+                          background: 'rgba(56, 189, 248, 0.08)',
+                          border: '1px solid rgba(56, 189, 248, 0.22)',
+                          padding: '3px 9px',
+                          borderRadius: 999,
+                          fontSize: 12,
+                          color: '#7dd3fc',
+                          fontWeight: 500,
+                        }}
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="project-row-actions">
+                    <motion.a
+                      href={p.code}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.96 }}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        background: 'rgba(255,255,255,0.05)',
+                        color: '#7dd3fc',
+                        padding: '7px 14px',
+                        borderRadius: 8,
+                        fontSize: 13,
+                        fontWeight: 600,
+                        border: '1px solid rgba(56, 189, 248, 0.25)',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <Github size={14} /> {p.codeLabel || 'GitHub'}
+                    </motion.a>
+                    <motion.a
+                      href={p.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.96 }}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        background: 'linear-gradient(90deg, #0066cc, #06b6d4)',
+                        color: '#fff',
+                        padding: '7px 14px',
+                        borderRadius: 8,
+                        fontSize: 13,
+                        fontWeight: 600,
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <ExternalLink size={14} /> {p.liveLabel || 'Live Demo'}
+                    </motion.a>
+                  </div>
                 </div>
               </div>
             </motion.div>

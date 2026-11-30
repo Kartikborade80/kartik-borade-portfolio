@@ -71,16 +71,6 @@ const CERTIFICATES = [
     img: "/certs/cert1.svg",
   },
   {
-    id: "codingseekho-cyber",
-    group: "tech",
-    badge: "Cybersecurity",
-    title: "CodingSeekho Cyber Security Certificate",
-    org: "CodingSeekho",
-    details: "Verified Cybersecurity Certification",
-    date: "Verified Certificate",
-    img: "/certs/non.png",
-  },
-  {
     id: "pcp-idea-4th",
     group: "other",
     badge: "4th Rank",
