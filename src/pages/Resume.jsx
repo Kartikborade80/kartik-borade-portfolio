@@ -214,6 +214,224 @@ export default function Resume() {
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 10 }}>
                 <strong style={{ fontSize: 16, color: "#fff" }}>
+                  StudentForge Technology – Project Development & Management Platform
+                </strong>
+                <span style={{ fontSize: 12, background: "rgba(0,180,255,0.15)", color: "#00b4ff", padding: "3px 8px", borderRadius: 6 }}>
+                  Full-Stack SaaS
+                </span>
+              </div>
+              <p style={{ color: "#aaa", fontSize: 13, margin: "6px 0", lineHeight: 1.6 }}>
+                Full-stack project development and management platform built with Next.js 15, FastAPI, and Supabase PostgreSQL for academic project requests, milestone tracking, payments, and deployments.
+              </p>
+              <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: 10 }}>
+                <motion.a
+                  href="https://github.com/Kartikborade80/StudentForge_Technology"
+                  target="_blank"
+                  rel="noreferrer"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    background: "rgba(0,180,255,0.15)",
+                    border: "1px solid #00b4ff",
+                    color: "#00b4ff",
+                    padding: "6px 14px",
+                    borderRadius: 6,
+                    fontSize: 13,
+                    textDecoration: "none",
+                    fontWeight: 500,
+                  }}
+                >
+                  💻 GitHub Repository
+                </motion.a>
+                <motion.a
+                  href="https://studentforge-technology.vercel.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    background: "rgba(0,255,200,0.12)",
+                    border: "1px solid #00ffc8",
+                    color: "#00ffc8",
+                    padding: "6px 14px",
+                    borderRadius: 6,
+                    fontSize: 13,
+                    textDecoration: "none",
+                    fontWeight: 500,
+                  }}
+                >
+                  🌐 Live Demo
+                </motion.a>
+              </div>
+            </div>
+
+            <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 16 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 10 }}>
+                <strong style={{ fontSize: 16, color: "#fff" }}>
+                  ConceptFlow – Concept Definitions & Process Animations
+                </strong>
+                <span style={{ fontSize: 12, background: "rgba(0,180,255,0.15)", color: "#00b4ff", padding: "3px 8px", borderRadius: 6 }}>
+                  Visual Learning
+                </span>
+              </div>
+              <p style={{ color: "#aaa", fontSize: 13, margin: "6px 0", lineHeight: 1.6 }}>
+                Interactive educational platform simplifying complex academic and Operating Systems concepts through animated processes, multilingual explanations (English, Hindi, Marathi), and interactive simulators.
+              </p>
+              <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: 10 }}>
+                <motion.a
+                  href="https://github.com/Kartikborade80/ConceptFlow"
+                  target="_blank"
+                  rel="noreferrer"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    background: "rgba(0,180,255,0.15)",
+                    border: "1px solid #00b4ff",
+                    color: "#00b4ff",
+                    padding: "6px 14px",
+                    borderRadius: 6,
+                    fontSize: 13,
+                    textDecoration: "none",
+                    fontWeight: 500,
+                  }}
+                >
+                  💻 GitHub Repository
+                </motion.a>
+                <motion.a
+                  href="https://concept-flow-five.vercel.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    background: "rgba(0,255,200,0.12)",
+                    border: "1px solid #00ffc8",
+                    color: "#00ffc8",
+                    padding: "6px 14px",
+                    borderRadius: 6,
+                    fontSize: 13,
+                    textDecoration: "none",
+                    fontWeight: 500,
+                  }}
+                >
+                  🌐 Live Demo
+                </motion.a>
+              </div>
+            </div>
+
+            <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 16 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 10 }}>
+                <strong style={{ fontSize: 16, color: "#fff" }}>
+                  Smart Library Management System
+                </strong>
+                <span style={{ fontSize: 12, background: "rgba(0,180,255,0.15)", color: "#00b4ff", padding: "3px 8px", borderRadius: 6 }}>
+                  Flask & DevOps
+                </span>
+              </div>
+              <p style={{ color: "#aaa", fontSize: 13, margin: "6px 0", lineHeight: 1.6 }}>
+                Containerized Flask web application and REST API for library catalog management, patron quotas, circulation tracking, Pytest verification, Docker, Jenkins CI/CD, and Kubernetes deployment.
+              </p>
+              <div style={{ marginTop: 10 }}>
+                <motion.a
+                  href="https://github.com/Kartikborade80/Smart-Library-Management-"
+                  target="_blank"
+                  rel="noreferrer"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    background: "rgba(0,180,255,0.15)",
+                    border: "1px solid #00b4ff",
+                    color: "#00b4ff",
+                    padding: "6px 14px",
+                    borderRadius: 6,
+                    fontSize: 13,
+                    textDecoration: "none",
+                    fontWeight: 500,
+                  }}
+                >
+                  💻 GitHub Repository
+                </motion.a>
+              </div>
+            </div>
+
+            <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 16 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 10 }}>
+                <strong style={{ fontSize: 16, color: "#fff" }}>
+                  MyVault – Cloud-Based Document Storage Platform
+                </strong>
+                <span style={{ fontSize: 12, background: "rgba(0,180,255,0.15)", color: "#00b4ff", padding: "3px 8px", borderRadius: 6 }}>
+                  Cloud Storage
+                </span>
+              </div>
+              <p style={{ color: "#aaa", fontSize: 13, margin: "6px 0", lineHeight: 1.6 }}>
+                Cloud-based personal document storage platform built with Supabase Authentication, Supabase Storage, and Vercel supporting up to 1 GB per-user allocation.
+              </p>
+              <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: 10 }}>
+                <motion.a
+                  href="https://github.com/Kartikborade80/MyVault-clouds"
+                  target="_blank"
+                  rel="noreferrer"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    background: "rgba(0,180,255,0.15)",
+                    border: "1px solid #00b4ff",
+                    color: "#00b4ff",
+                    padding: "6px 14px",
+                    borderRadius: 6,
+                    fontSize: 13,
+                    textDecoration: "none",
+                    fontWeight: 500,
+                  }}
+                >
+                  💻 GitHub Repository
+                </motion.a>
+                <motion.a
+                  href="https://myvault-cloud.vercel.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    background: "rgba(0,255,200,0.12)",
+                    border: "1px solid #00ffc8",
+                    color: "#00ffc8",
+                    padding: "6px 14px",
+                    borderRadius: 6,
+                    fontSize: 13,
+                    textDecoration: "none",
+                    fontWeight: 500,
+                  }}
+                >
+                  🌐 Live Demo
+                </motion.a>
+              </div>
+            </div>
+
+            <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 16 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 10 }}>
+                <strong style={{ fontSize: 16, color: "#fff" }}>
                   AutoDefenceX – Autonomous Cyber Security Monitoring Tool using Swarm Intelligence
                 </strong>
                 <span style={{ fontSize: 12, background: "rgba(0,180,255,0.15)", color: "#00b4ff", padding: "3px 8px", borderRadius: 6 }}>

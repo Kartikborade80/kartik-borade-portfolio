@@ -5,6 +5,55 @@ import './Projects.css'
 
 const PROJECTS = [
   {
+    title: 'StudentForge Technology – Project Development & Management Platform',
+    category: 'Full-Stack Web Development | SaaS Platform',
+    desc: 'StudentForge Technology is a full-stack project development and management platform designed for students, developers, and administrators. It provides a centralized system for requesting academic projects, managing development activities, tracking progress, handling payments, and managing project deployments.',
+    features: [
+      'Role-based portals for Students, Team Members & Admins',
+      'Academic project requests, progress & milestone tracking',
+      'Payment handling & automated ReportLab PDF invoices',
+      'Deployment management, CMS & Gmail SMTP notifications',
+    ],
+    tech: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'Python', 'Supabase PostgreSQL', 'SQLAlchemy', 'Vercel'],
+    ss: '/studentforge.png',
+    code: 'https://github.com/Kartikborade80/StudentForge_Technology',
+    live: 'https://studentforge-technology.vercel.app/',
+    liveLabel: 'Live Demo',
+    codeLabel: 'GitHub',
+  },
+  {
+    title: 'ConceptFlow – Concept Definitions & Process Animations',
+    category: 'EdTech | Interactive Visual Learning',
+    desc: 'ConceptFlow – Concept Definitions & Process Animations is an interactive educational platform designed to simplify complex academic and technical concepts through visual learning, animated processes, multilingual explanations, and interactive problem-solving tools.',
+    features: [
+      'Beginner & Advanced Operating Systems concept definitions',
+      'Step-by-step CPU scheduling & memory management animations',
+      'Multilingual explanations in English, Hindi & Marathi',
+      'Interactive Deadlock Avoidance & problem-solving tools',
+    ],
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Interactive SVG', 'Vercel'],
+    ss: '/conceptflow.png',
+    code: 'https://github.com/Kartikborade80/ConceptFlow',
+    live: 'https://concept-flow-five.vercel.app/',
+    liveLabel: 'Live Demo',
+    codeLabel: 'GitHub',
+  },
+  {
+    title: 'Smart Library Management System – Enterprise Flask & DevOps Platform',
+    category: 'Full-Stack Web Development | DevOps & CI/CD',
+    desc: 'A production-ready, containerized Flask web application and REST API for library catalog administration, patron quota governance, circulation tracking, and overdue fine management, complete with an interactive dashboard, automated Pytest suite, and CI/CD orchestration.',
+    features: [
+      'Interactive Circulation Desk with Student & Faculty quota meters',
+      'Thread-safe catalog CRUD, search & CSV ledger export',
+      'REST API (/api/books, /api/users, /api/loans) & Pytest suite',
+      'Docker containerization, Jenkins CI/CD & Kubernetes manifests',
+    ],
+    tech: ['Python', 'Flask', 'REST API', 'HTML / Jinja2', 'Docker', 'Jenkins CI/CD', 'Kubernetes', 'Pytest'],
+    ss: '/smart-library.png',
+    code: 'https://github.com/Kartikborade80/Smart-Library-Management-',
+    codeLabel: 'GitHub',
+  },
+  {
     title: 'MyVault – Cloud-Based Document Storage Platform',
     category: 'Full-Stack Web Development | Cloud Storage',
     desc: 'MyVault is a cloud-based document storage platform that allows users to securely upload, store, manage, and access their personal documents from anywhere.',
@@ -259,28 +308,30 @@ export default function Projects() {
                     >
                       <Github size={14} /> {p.codeLabel || 'GitHub'}
                     </motion.a>
-                    <motion.a
-                      href={p.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.96 }}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 6,
-                        background: 'linear-gradient(90deg, #0066cc, #06b6d4)',
-                        color: '#fff',
-                        padding: '7px 14px',
-                        borderRadius: 8,
-                        fontSize: 13,
-                        fontWeight: 600,
-                        textDecoration: 'none',
-                      }}
-                    >
-                      <ExternalLink size={14} /> {p.liveLabel || 'Live Demo'}
-                    </motion.a>
+                    {p.live && (
+                      <motion.a
+                        href={p.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.96 }}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 6,
+                          background: 'linear-gradient(90deg, #0066cc, #06b6d4)',
+                          color: '#fff',
+                          padding: '7px 14px',
+                          borderRadius: 8,
+                          fontSize: 13,
+                          fontWeight: 600,
+                          textDecoration: 'none',
+                        }}
+                      >
+                        <ExternalLink size={14} /> {p.liveLabel || 'Live Demo'}
+                      </motion.a>
+                    )}
                   </div>
                 </div>
               </div>

@@ -61,13 +61,36 @@ Welcome to the official repository for **Kartik Borade's** personal portfolio we
 
 ## 🚀 Featured Projects
 
-### 1. [AutoDefenceX — Autonomous Cyber Security Monitoring Tool](https://github.com/Kartikborade80/AutoDefenceX_Tools)
+### 1. [StudentForge Technology — Project Development & Management Platform](https://studentforge-technology.vercel.app/)
+* **Description:** A full-stack project development and management platform designed for students, developers, and administrators, providing a centralized system for requesting academic projects, managing development activities, tracking progress, handling payments, and managing project deployments.
+* **Tech Stack:** Next.js 15, TypeScript, Tailwind CSS, FastAPI, Python, Supabase PostgreSQL, SQLAlchemy, Vercel.
+* **Live Demo:** [studentforge-technology.vercel.app](https://studentforge-technology.vercel.app/)
+* **Repository:** [StudentForge_Technology](https://github.com/Kartikborade80/StudentForge_Technology)
+
+### 2. [ConceptFlow — Concept Definitions & Process Animations](https://concept-flow-five.vercel.app/)
+* **Description:** An interactive educational platform designed to simplify complex academic and technical concepts through visual learning, animated processes, multilingual explanations (English, Hindi, Marathi), and interactive problem-solving tools.
+* **Tech Stack:** React, Vite, Tailwind CSS, Framer Motion, Interactive SVG, Vercel.
+* **Live Demo:** [concept-flow-five.vercel.app](https://concept-flow-five.vercel.app/)
+* **Repository:** [ConceptFlow](https://github.com/Kartikborade80/ConceptFlow)
+
+### 3. [Smart Library Management System](https://github.com/Kartikborade80/Smart-Library-Management-)
+* **Description:** A production-ready, containerized Flask web application and REST API for library catalog administration, patron quota governance, circulation tracking, and overdue fine management, complete with Pytest suite, Docker, Jenkins CI/CD, and Kubernetes manifests.
+* **Tech Stack:** Python, Flask, REST API, HTML / Jinja2, Docker, Jenkins CI/CD, Kubernetes, Pytest.
+* **Repository:** [Smart-Library-Management-](https://github.com/Kartikborade80/Smart-Library-Management-)
+
+### 4. [MyVault — Cloud-Based Document Storage Platform](https://myvault-cloud.vercel.app/)
+* **Description:** Cloud-based document storage platform enabling users to securely upload, store, manage, and access PDFs, images, and personal documents with up to 1 GB per-user allocation.
+* **Tech Stack:** Supabase, Supabase Authentication, Supabase Storage, Vercel.
+* **Live Demo:** [myvault-cloud.vercel.app](https://myvault-cloud.vercel.app/)
+* **Repository:** [MyVault-clouds](https://github.com/Kartikborade80/MyVault-clouds)
+
+### 5. [AutoDefenceX — Autonomous Cyber Security Monitoring Tool](https://github.com/Kartikborade80/AutoDefenceX_Tools)
 * **Description:** An autonomous cybersecurity monitoring framework combining swarm intelligence algorithms, machine learning models, and proactive threat detection mechanisms.
-* **Research Paper:** Published in IRJET Volume 13, Issue 03 (March 2026).
+* **Research Paper & Copyright:** Published in IRJET Volume 13, Issue 03 (March 2026); Indian Software Copyright Registered (`SW-2026024301`).
 * **Tech Stack:** Python, AI/ML, Swarm Intelligence, Threat Detection, Security Monitoring.
 * **Repository:** [AutoDefenceX_Tools](https://github.com/Kartikborade80/AutoDefenceX_Tools)
 
-### 2. [Campus Resource Booking System](https://github.com/Kartikborade80/campus-resource-booking)
+### 6. [Campus Resource Booking System](https://github.com/Kartikborade80/campus-resource-booking)
 * **Description:** An institutional scheduling platform designed to streamline room reservations, facility bookings, and academic asset management.
 * **Tech Stack:** Python, SQL, Relational Database Management, Web Application.
 * **Repository:** [campus-resource-booking](https://github.com/Kartikborade80/campus-resource-booking)
